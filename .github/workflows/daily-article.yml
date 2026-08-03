@@ -1,0 +1,38 @@
+name: Génération quotidienne d'article
+
+on:
+  schedule:
+    # 06:00 UTC ≈ 07:00-08:00 heure de Paris selon la saison
+    - cron: '0 6 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Générer l'article du jour
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AMAZON_TAG: ${{ secrets.AMAZON_TAG }}
+        run: node scripts/generate-article.mjs
+
+      - name: Commit et push
+        run: |
+          git config user.name "blog-bot"
+          git config user.email "blog-bot@users.noreply.github.com"
+          git add src/content/articles scripts/topics-state.json
+          if git diff --cached --quiet; then
+            echo "Rien à committer."
+          else
+            git commit -m "Ajoute l'article du $(date -u +%Y-%m-%d)"
+            git push
+          fi

@@ -1,0 +1,55 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AffiliateDisclosure from '../../components/AffiliateDisclosure.astro';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'articles'>;
+}
+
+const { entry } = Astro.props;
+const { title, description, pubDate, updatedDate, keywords } = entry.data;
+const { Content } = await entry.render();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  keywords: keywords.join(', '),
+};
+---
+
+<Base
+  title={`${title} | Avis Animo`}
+  description={description}
+  canonicalPath={`/articles/${entry.slug}/`}
+  jsonLd={jsonLd}
+>
+  <article>
+    <h1>{title}</h1>
+    <p class="meta">
+      Publié le {pubDate.toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' })}
+    </p>
+    <AffiliateDisclosure />
+    <Content />
+  </article>
+</Base>
+
+<style>
+  .meta {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-top: -0.5rem;
+  }
+</style>

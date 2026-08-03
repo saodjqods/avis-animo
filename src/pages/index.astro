@@ -1,0 +1,73 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const typeLabels: Record<string, string> = {
+  comparatif: 'Comparatif',
+  guide: 'Guide complet',
+  article: 'Article',
+};
+---
+
+<Base
+  title="Avis Animo — Guides, comparatifs et avis sur les objets connectés pour animaux"
+  description="Guides d'achat, comparatifs et avis sur les objets connectés pour chiens et chats : colliers GPS, caméras, distributeurs, litières connectées et plus."
+  canonicalPath="/"
+>
+  <h1>Avis Animo</h1>
+  <p>
+    Des guides d'achat et comparatifs indépendants sur les meilleurs objets
+    connectés pour le bien-être et la sécurité de votre chien ou votre chat.
+  </p>
+
+  <ul class="article-list">
+    {articles.map((entry) => (
+      <li>
+        <span class="tag">{typeLabels[entry.data.contentType]}</span>
+        <a href={`/articles/${entry.slug}/`}>{entry.data.title}</a>
+        <p class="excerpt">{entry.data.description}</p>
+      </li>
+    ))}
+  </ul>
+
+  {articles.length === 0 && (
+    <p>Aucun article publié pour le moment — le premier guide arrive bientôt.</p>
+  )}
+</Base>
+
+<style>
+  .article-list {
+    list-style: none;
+    padding: 0;
+  }
+  .article-list li {
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .article-list a {
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .article-list a:hover { text-decoration: underline; }
+  .excerpt {
+    margin: 0.4rem 0 0;
+    opacity: 0.8;
+    font-size: 0.95rem;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background: rgba(37, 99, 235, 0.12);
+    color: var(--color-accent);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 0.4rem;
+  }
+</style>

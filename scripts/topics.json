@@ -1,0 +1,22 @@
+[
+  { "id": "colliers-gps-chien", "label": "Colliers GPS pour chien", "keyword": "collier gps chien connecté" },
+  { "id": "traceurs-gps-chat", "label": "Traceurs GPS pour chat", "keyword": "traceur gps chat connecté" },
+  { "id": "cameras-animaux", "label": "Caméras connectées pour animaux", "keyword": "caméra connectée pour animaux" },
+  { "id": "distributeurs-nourriture", "label": "Distributeurs de nourriture automatiques", "keyword": "distributeur croquettes connecté" },
+  { "id": "fontaines-eau", "label": "Fontaines à eau connectées", "keyword": "fontaine à eau connectée pour chat" },
+  { "id": "chatieres-connectees", "label": "Chatières et portes automatiques connectées", "keyword": "chatière connectée à puce" },
+  { "id": "trackers-activite", "label": "Trackers d'activité et de santé pour chien", "keyword": "tracker activité chien connecté" },
+  { "id": "litieres-connectees", "label": "Litières connectées pour chat", "keyword": "litière connectée automatique" },
+  { "id": "colliers-anti-aboiement", "label": "Colliers anti-aboiement connectés", "keyword": "collier anti-aboiement connecté" },
+  { "id": "jouets-chien", "label": "Jouets interactifs connectés pour chien", "keyword": "jouet connecté pour chien" },
+  { "id": "jouets-chat", "label": "Jouets interactifs connectés pour chat", "keyword": "jouet connecté pour chat" },
+  { "id": "cameras-friandises", "label": "Caméras avec distribution de friandises à distance", "keyword": "caméra distributrice de friandises pour chien" },
+  { "id": "capteurs-temperature", "label": "Capteurs de température pour niche et voiture", "keyword": "capteur température connecté animaux" },
+  { "id": "balances-connectees", "label": "Balances connectées pour animaux", "keyword": "balance connectée pour animaux" },
+  { "id": "brosses-toilettage", "label": "Brosses et outils de toilettage connectés", "keyword": "brosse connectée pour animaux" },
+  { "id": "clotures-virtuelles", "label": "Clôtures virtuelles GPS", "keyword": "clôture virtuelle gps chien" },
+  { "id": "colliers-dressage", "label": "Colliers de dressage connectés", "keyword": "collier de dressage connecté" },
+  { "id": "gamelles-anti-glouton", "label": "Gamelles anti-glouton connectées", "keyword": "gamelle anti-glouton connectée" },
+  { "id": "niches-connectees", "label": "Niches et abris chauffants connectés", "keyword": "niche connectée chauffante" },
+  { "id": "colliers-sante", "label": "Colliers de suivi santé et bien-être pour chat", "keyword": "collier connecté santé chat" }
+]
